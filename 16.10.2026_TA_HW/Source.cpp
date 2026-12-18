@@ -56,7 +56,7 @@ int main()
 	obj.insertionSortDesc();
 	obj.printArr();
 
-	int searchedNum = 5;
+	/*int searchedNum = 5;
 	cout << "\nBINARY SEARCH ASC:\n-Initial array:\n";
 	obj.insertionSortAsc();
 	obj.printArr();
@@ -66,6 +66,13 @@ int main()
 	obj.insertionSortDesc();
 	obj.printArr();
 	cout << "Searched element: " << searchedNum << endl;
-	obj.binarySearchDesc(searchedNum);
+	obj.binarySearchDesc(searchedNum);*/
+
+	cout << "\nQUICK SORT ASCENDING:\n";
+	obj.quickSortAsc();
+	obj.printArr();
+	cout << "QUICK SORT DESCENDING:\n";
+	obj.quickSortDesc();
+	obj.printArr();
 	return 0;
 }

@@ -5,6 +5,11 @@ using namespace std;
 class Sorting{
 	size_t n;
 	int* arr;
+
+	void quickSortAscWithParameters(int left, int right);
+	void quickSortDescWithParameters(int left, int right);
+	int qsPartitionAsc(int arr[], int left, int right);
+	int qsPartitionDesc(int arr[], int left, int right);
 public:
 	Sorting();
 	Sorting(size_t _n, int* _arr);
@@ -31,6 +36,10 @@ public:
 	//void selectionSortAscReversed();
 	void selectionSortDesc();
 	//void selectionSortDescReversed();
+
+	
+	void quickSortAsc();
+	void quickSortDesc();
 
 
 	//SEARCHING METHODS

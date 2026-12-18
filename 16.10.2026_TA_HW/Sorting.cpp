@@ -286,6 +286,68 @@ void Sorting::selectionSortDesc()
 	cout << "- iteration count: " << count << endl;
 }
 
+void Sorting::quickSortAscWithParameters(int left, int right)
+{
+	if (left < right) {
+		int partition = qsPartitionAsc(arr, left, right);
+		quickSortAscWithParameters(left, partition - 1);
+		quickSortAscWithParameters(partition + 1, right);
+	}
+}
+
+void Sorting::quickSortDescWithParameters(int left, int right)
+{
+	if (left < right) {
+		int partition = qsPartitionDesc(arr, left, right);
+		quickSortDescWithParameters(left, partition - 1);
+		quickSortDescWithParameters(partition + 1, right);
+	}
+}
+
+int Sorting::qsPartitionAsc(int arr[], int left, int right)
+{
+	int pivot = arr[right], i = left - 1;
+	for (int j = left; j <= right - 1; j++) {
+		if (arr[j] < pivot) {
+			i++;
+			swap(arr[i], arr[j]);
+		}
+	}
+	swap(arr[i + 1], arr[right]);
+	return (i + 1);
+}
+
+void Sorting::quickSortAsc()
+{
+	if (arr == nullptr || n <= 1) {
+		return;
+	}
+	int count = 0;
+	quickSortAscWithParameters(0, n - 1);
+}
+
+int Sorting::qsPartitionDesc(int arr[], int left, int right)
+{
+	int pivot = arr[right], i = left - 1;
+	for (int j = left; j <= right - 1; j++) {
+		if (arr[j] > pivot) {
+			i++;
+			swap(arr[i], arr[j]);
+		}
+	}
+	swap(arr[i + 1], arr[right]);
+	return (i + 1);
+}
+
+void Sorting::quickSortDesc()
+{
+	if (arr == nullptr || n <= 1) {
+		return;
+	}
+	int count = 0;
+	quickSortDescWithParameters(0, n - 1);
+}
+
 void Sorting::binarySearchAsc(int searchedNum)
 {
 	if (arr == nullptr || n <= 1) {
