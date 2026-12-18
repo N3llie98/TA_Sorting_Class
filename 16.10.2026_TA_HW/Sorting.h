@@ -6,10 +6,11 @@ class Sorting{
 	size_t n;
 	int* arr;
 
-	void quickSortAscWithParameters(int left, int right);
-	void quickSortDescWithParameters(int left, int right);
-	int qsPartitionAsc(int arr[], int left, int right);
-	int qsPartitionDesc(int arr[], int left, int right);
+	// FOR QUICK SORT
+	void quickSortAscWithParameters(int left, int right, int& countRef);
+	void quickSortDescWithParameters(int left, int right, int& countRef);
+	int qsPartitionAsc(int arr[], int left, int right, int& countRef);
+	int qsPartitionDesc(int arr[], int left, int right, int& countRef);
 public:
 	Sorting();
 	Sorting(size_t _n, int* _arr);
@@ -19,7 +20,7 @@ public:
 	void fillArrRand(int min = -10, int max = 10);
 
 
-	//SORTING METHODS
+	// SORTING METHODS
 	void stupidSortAsc();
 	void stupidSortDesc();
 
@@ -33,24 +34,21 @@ public:
 	void insertionSortDesc();
 
 	void selectionSortAsc();
-	//void selectionSortAscReversed();
 	void selectionSortDesc();
-	//void selectionSortDescReversed();
 
-	
 	void quickSortAsc();
 	void quickSortDesc();
 
 
-	//SEARCHING METHODS
+	// SEARCHING METHODS
 	void binarySearchAsc(int searchedNum);
 	void binarySearchDesc(int searchedNum);
 
 
-	//GETTERS
+	// GETTERS
 	int getN();
 	int* getArr();
-	//SETTERS
+	// SETTERS
 	void setN(size_t _n);
 	void setArr(int* _arr);
 
